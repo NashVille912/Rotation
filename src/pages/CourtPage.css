@@ -1,0 +1,954 @@
+.court-page {
+  min-height: 100vh;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* Header con información del juego */
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 900px;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.team-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.team-info h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: white;
+}
+
+.team-info.home h2 {
+  color: #4ade80;
+}
+
+.team-info.away h2 {
+  color: #f87171;
+}
+
+.score {
+  font-size: 3rem;
+  font-weight: bold;
+  color: white;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.sets-won {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.3rem 0.8rem;
+  border-radius: 8px;
+  margin-top: 0.5rem;
+}
+
+.game-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.set-indicator {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.2);
+  padding: 0.5rem 1.2rem;
+  border-radius: 10px;
+  border: 2px solid rgba(251, 191, 36, 0.4);
+  text-shadow: 0 2px 8px rgba(251, 191, 36, 0.5);
+}
+
+.match-format,
+.points-format {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+}
+
+/* Contenedor de la cancha - HORIZONTAL */
+.court-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.team-court {
+  flex: 1;
+  padding: 1rem;
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.away-court {
+  flex-direction: row-reverse;
+}
+
+.home-court {
+  flex-direction: row;
+}
+
+.team-label {
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+  padding: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.away-court .team-label {
+  color: #f87171;
+  text-shadow: 0 2px 8px rgba(248, 113, 113, 0.5);
+}
+
+.home-court .team-label {
+  color: #4ade80;
+  text-shadow: 0 2px 8px rgba(74, 222, 128, 0.5);
+}
+
+/* Mensaje de rotación */
+.rotate-message {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 0.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 768px) and (orientation: portrait) {
+  .rotate-message {
+    display: block;
+  }
+}
+
+/* Grid de la cancha - HORIZONTAL */
+.court-grid {
+  display: flex;
+  flex-direction: row;
+  gap: 1.5rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.court-row {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.player-slot {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.away-court .player-slot {
+  flex-direction: row-reverse;
+}
+
+/* Jugadores */
+.player {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: white;
+  border: 3px solid;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  flex-shrink: 0;
+  user-select: none;
+  position: relative;
+}
+
+.player:hover {
+  transform: scale(1.15);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.5);
+}
+
+.player:active {
+  transform: scale(1.05);
+}
+
+.home-player {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border-color: #4ade80;
+}
+
+.away-player {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  border-color: #f87171;
+}
+
+/* Indicador del sacador - jugador en posición 1 con el saque */
+.player.server {
+  animation: pulse-serve 2s ease-in-out infinite;
+  box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.7), 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.player.server::after {
+  content: '🏐';
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  font-size: 1rem;
+  background: #fbbf24;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(251, 191, 36, 0.5);
+}
+
+@keyframes pulse-serve {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.7), 0 4px 15px rgba(0, 0, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(251, 191, 36, 0), 0 6px 20px rgba(251, 191, 36, 0.4);
+  }
+}
+
+.position-label {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 700;
+  min-width: 25px;
+  text-align: center;
+}
+
+/* Red de voleibol - VERTICAL en horizontal layout */
+.net {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 0 1.5rem;
+  position: relative;
+  align-self: stretch;
+}
+
+.net-line {
+  width: 5px;
+  height: auto;
+  align-self: stretch;
+  background: linear-gradient(180deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.3) 5%, 
+    rgba(255, 255, 255, 0.7) 50%, 
+    rgba(255, 255, 255, 0.3) 95%, 
+    transparent 100%
+  );
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+  position: relative;
+  border-radius: 3px;
+}
+
+.net-line::before {
+
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.3rem;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 0.4rem 0.5rem;
+  border-radius: 50%;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Controles */
+.controls {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  max-width: 900px;
+}
+
+.control-btn {
+  flex: 1;
+  min-width: 180px;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.control-btn.away-btn {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+}
+
+.control-btn.home-btn {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.control-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.control-btn:active {
+  transform: translateY(0);
+}
+
+/* Botón de cambio de cancha */
+.swap-court-btn {
+  padding: 1rem 1.5rem;
+  font-size: 1.8rem;
+  font-weight: 700;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  min-width: 80px;
+}
+
+.swap-court-btn:hover {
+  transform: scale(1.1) rotate(180deg);
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.swap-court-btn:active {
+  transform: scale(1.05) rotate(180deg);
+}
+
+/* Botón de rotación manual */
+.rotate-btn {
+  min-width: 60px;
+  height: 75px;
+  padding: 0.6rem 1rem;
+  font-size: 2rem;
+  font-weight: 700;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.rotate-btn:hover {
+  transform: scale(1.1) rotate(360deg);
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.rotate-btn:active {
+  transform: scale(1.05) rotate(360deg);
+}
+
+/* Animación sutil de deslizamiento */
+@keyframes slideIn {
+  from {
+    opacity: 0.5;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.slide-animate {
+  animation: slideIn 0.4s ease-out;
+}
+
+/* Indicador de saque */
+.serve-indicator {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 1rem 2rem;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.serve-indicator p {
+  margin: 0;
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.serve-indicator strong {
+  color: #fbbf24;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 1.2rem;
+  text-shadow: 0 2px 8px rgba(251, 191, 36, 0.5);
+}
+
+/* Modal de Victoria */
+.victory-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.victory-content {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+  backdrop-filter: blur(20px);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 25px;
+  padding: 3rem 2.5rem;
+  text-align: center;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  animation: scaleIn 0.5s ease-in-out;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.victory-title {
+  font-size: 2.5rem;
+  margin: 0 0 1rem 0;
+  color: #fbbf24;
+  text-shadow: 0 4px 15px rgba(251, 191, 36, 0.6);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.winner-name {
+  font-size: 3rem;
+  font-weight: 800;
+  margin: 1rem 0;
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.victory-subtitle {
+  font-size: 1.3rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 1rem 0 2rem 0;
+}
+
+.final-score {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.final-team {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.team-name-final {
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.team-name-final.home {
+  color: #4ade80;
+}
+
+.team-name-final.away {
+  color: #f87171;
+}
+
+.sets-final {
+  font-size: 2rem;
+  font-weight: 800;
+  color: white;
+}
+
+.vs {
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 700;
+}
+
+.restart-btn {
+  padding: 1.2rem 3rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+  margin-top: 1rem;
+}
+
+.restart-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+}
+
+.restart-btn:active {
+  transform: translateY(-1px);
+}
+
+/* Responsive */
+/* Limitar tamaños máximos a partir de 1024px */
+/* @media (min-width: 1024px) {
+  .court-page {
+    padding: 1rem;
+    gap: 2rem;
+  }
+
+  .game-header {
+    max-width: 900px;
+    padding: 1.5rem;
+  }
+
+  .team-info h2 {
+    font-size: 1.5rem;
+  }
+
+  .score {
+    font-size: 3rem;
+  }
+
+  .sets-won {
+    font-size: 1.2rem;
+  }
+
+  .set-indicator {
+    font-size: 1.3rem;
+  }
+
+  .court-container {
+    max-width: 1200px;
+    padding: 2rem;
+  }
+
+  .court-grid {
+    gap: 1.5rem;
+  }
+
+  .court-row {
+    gap: 1.2rem;
+  }
+
+  .player {
+    width: 65px;
+    height: 65px;
+    font-size: 1.6rem;
+  }
+
+  .position-label {
+    font-size: 0.7rem;
+  }
+
+  .controls {
+    max-width: 900px;
+    gap: 1rem;
+  }
+
+  .control-btn {
+    min-width: 180px;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+  }
+
+  .swap-court-btn {
+    padding: 1rem 1.5rem;
+    font-size: 1.8rem;
+    min-width: 80px;
+  }
+
+  .rotate-btn {
+    min-width: 60px;
+    height: 75px;
+    padding: 0.6rem 1rem;
+    font-size: 2rem;
+  }
+} */
+
+/* A partir de 1024px, mantener los mismos tamaños (no crecer más) */
+@media (max-width: 1624px) {
+  .court-container {
+    padding: 1.5rem 1rem;
+  }
+
+  .court-grid {
+    gap: 1.2rem;
+  }
+
+  .court-row {
+    gap: 1rem;
+  }
+
+  .player {
+    width: 55px;
+    height: 55px;
+    font-size: 1.4rem;
+  }
+
+  .team-label {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .court-page {
+    padding: 0.5rem;
+    gap: 1rem;
+  }
+
+  .court-container {
+    padding: 1rem 0.5rem;
+    max-width: 100%;
+  }
+
+  .team-court {
+    padding: 0.5rem;
+  }
+
+  .game-header {
+    flex-direction: row;
+    gap: 0.5rem;
+    padding: 0.8rem;
+    max-width: 100%;
+  }
+
+  .team-info h2 {
+    font-size: 0.95rem;
+  }
+
+  .score {
+    font-size: 1.8rem;
+  }
+
+  .player {
+    width: 45px;
+    height: 45px;
+    font-size: 1.2rem;
+    border-width: 2.5px;
+  }
+
+  .court-row {
+    gap: 0.7rem;
+  }
+
+  .court-grid {
+    gap: 0.8rem;
+  }
+
+  .controls {
+    gap: 0.5rem;
+    flex-wrap: nowrap;
+  }
+
+  .control-btn {
+    min-width: 90px;
+    padding: 0.7rem 0.8rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.3px;
+  }
+
+  .swap-court-btn {
+    padding: 0.7rem 0.8rem;
+    font-size: 1.3rem;
+    min-width: 50px;
+  }
+
+  .rotate-btn {
+    min-width: 45px;
+    height: 40px;
+    font-size: 1.5rem;
+    padding: 0.5rem 0.7rem;
+  }
+
+  .team-label {
+    font-size: 0.8rem;
+    letter-spacing: 1.5px;
+    padding: 0.3rem;
+  }
+
+  .position-label {
+    font-size: 0.65rem;
+    min-width: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .player {
+    width: 35px;
+    height: 35px;
+    font-size: 1rem;
+    border-width: 2px;
+  }
+
+  .position-label {
+    font-size: 0.55rem;
+    min-width: 18px;
+  }
+
+  .team-label {
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    padding: 0.2rem;
+  }
+
+  .team-info h2 {
+    font-size: 0.85rem;
+  }
+
+  .score {
+    font-size: 1.4rem;
+  }
+
+  .court-grid {
+    gap: 0.6rem;
+  }
+
+  .court-row {
+    gap: 0.5rem;
+  }
+
+  .team-court {
+    gap: 0.5rem;
+  }
+
+  .controls {
+    gap: 0.3rem;
+    flex-wrap: nowrap;
+  }
+
+  .control-btn {
+    min-width: 70px;
+    padding: 0.6rem 0.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.2px;
+  }
+
+  .swap-court-btn {
+    padding: 0.6rem 0.6rem;
+    font-size: 1.1rem;
+    min-width: 45px;
+  }
+
+  .rotate-btn {
+    min-width: 40px;
+    height: 35px;
+    font-size: 1.3rem;
+    padding: 0.4rem 0.5rem;
+  }
+
+  .match-format,
+  .points-format {
+    font-size: 0.75rem;
+  }
+
+  .serve-indicator {
+    padding: 0.7rem 1.2rem;
+  }
+
+  .sets-won {
+    font-size: 0.9rem;
+    padding: 0.2rem 0.5rem;
+  }
+
+  .set-indicator {
+    font-size: 1rem;
+    padding: 0.35rem 0.8rem;
+  }
+
+  .victory-title {
+    font-size: 1.7rem;
+  }
+
+  .winner-name {
+    font-size: 2rem;
+  }
+
+  .victory-subtitle {
+    font-size: 1rem;
+  }
+
+  .final-score {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .team-name-final {
+    font-size: 0.9rem;
+  }
+
+  .sets-final {
+    font-size: 1.3rem;
+  }
+
+  .restart-btn {
+    padding: 0.9rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  .serve-indicator p {
+    font-size: 0.9rem;
+  }
+
+  .serve-indicator strong {
+    font-size: 1rem;
+  }
+
+  .sets-won {
+    font-size: 1rem;
+    padding: 0.25rem 0.6rem;
+  }
+
+  .set-indicator {
+    font-size: 1.1rem;
+    padding: 0.4rem 1rem;
+  }
+
+  .victory-content {
+    padding: 2rem 1.5rem;
+  }
+
+  .victory-title {
+    font-size: 2rem;
+  }
+
+  .winner-name {
+    font-size: 2.2rem;
+  }
+
+  .victory-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .final-score {
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .team-name-final {
+    font-size: 1rem;
+  }
+
+  .sets-final {
+    font-size: 1.5rem;
+  }
+
+  .restart-btn {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+  }
+}
