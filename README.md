@@ -26,7 +26,7 @@ Clonar el repositorio
 1. Clonar:
 
 ```bash
-git clone <REPO_URL>
+git clone [<REPO_URL>](https://github.com/NashVille912/Rotation)
 ```
 
 2. Entrar al proyecto:
