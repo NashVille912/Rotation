@@ -1,5 +1,5 @@
 import { StyleSheet, View, Text } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { useVolleyballGame, Player } from '@/hooks/useVolleyballGame';
 import { GameHeader } from '@/components/rotation/GameHeader';
 import { Court } from '@/components/rotation/Court';
@@ -130,6 +130,7 @@ export default function HomeScreen() {
         // setHomeTeam(''); setAwayTeam(''); setSets(null); setPoints(null);
         // setStartingLeftSide('away'); setStartingServe('home');
       }}
+      onExit={() => setCurrentView('config')}
     />;
   }
 
@@ -148,6 +149,7 @@ interface GameScreenProps {
   homePlayersSetup: Player[];
   awayPlayersSetup: Player[];
   onNewMatch: () => void;
+  onExit: () => void;
 }
 
 function GameScreen({
@@ -162,6 +164,7 @@ function GameScreen({
   homePlayersSetup,
   awayPlayersSetup,
   onNewMatch,
+  onExit,
 }: GameScreenProps) {
   // Simple error boundary to avoid unhandled exceptions causing app reload/exit in Expo Go
   // If an error bubbles up, render a fallback instead of crashing
@@ -227,6 +230,66 @@ function GameScreen({
     awayTeam,
   });
 
+  // Timer logic: starts when user presses Iniciar and stops automatically when gameOver
+  const timerRef = useRef<number | null>(null);
+  const [elapsedSeconds, setElapsedSeconds] = useState(0);
+  const [isTimerRunning, setIsTimerRunning] = useState(false);
+  const wasRunningBeforeSetTransition = useRef(false);
+
+  const startTimer = () => {
+    if (isTimerRunning) return;
+    setIsTimerRunning(true);
+    timerRef.current = setInterval(() => setElapsedSeconds(s => s + 1), 1000) as unknown as number;
+  };
+
+  const stopTimer = () => {
+    if (timerRef.current) {
+      clearInterval(timerRef.current as unknown as number);
+      timerRef.current = null;
+    }
+    setIsTimerRunning(false);
+  };
+
+  const toggleTimer = () => {
+    if (isTimerRunning) {
+      // pause
+      if (timerRef.current) {
+        clearInterval(timerRef.current as unknown as number);
+        timerRef.current = null;
+      }
+      setIsTimerRunning(false);
+    } else {
+      // start or resume
+      setIsTimerRunning(true);
+      timerRef.current = setInterval(() => setElapsedSeconds(s => s + 1), 1000) as unknown as number;
+    }
+  };
+
+  React.useEffect(() => {
+    if (gameOver) {
+      stopTimer();
+    }
+  }, [gameOver]);
+
+  // Pause when a set finishes (showSetTransition true). When transition ends, resume
+  // only if the timer was running before the transition (so we don't override a manual pause).
+  React.useEffect(() => {
+    if (showSetTransition) {
+      // entering transition -> pause and remember previous state
+      wasRunningBeforeSetTransition.current = isTimerRunning;
+      if (isTimerRunning) stopTimer();
+    } else {
+      // leaving transition -> new set started
+      // Do NOT auto-resume the timer. Leave it paused so the user can manually resume.
+      wasRunningBeforeSetTransition.current = false;
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showSetTransition]);
+
+  React.useEffect(() => {
+    return () => stopTimer();
+  }, []);
+
   const swapSides = (currentSet % 2 === 0) !== manualSwap;
   const leftTeamKey: 'home' | 'away' = swapSides
     ? (startingLeftSide === 'away' ? 'home' : 'away')
@@ -261,6 +324,10 @@ function GameScreen({
           currentSet={currentSet}
           totalSets={sets}
           points={points}
+          onToggleTimer={toggleTimer}
+          isTimerRunning={isTimerRunning}
+          onExit={() => onExit()}
+          elapsedSeconds={elapsedSeconds}
         />
 
         {/* Canchas en el centro */}
@@ -338,6 +405,7 @@ function GameScreen({
           awayColor={awayColor}
           onRestart={resetGame}
           onNewMatch={onNewMatch}
+          totalTimeSeconds={elapsedSeconds}
         />
       </View>
     </SafeAreaView>

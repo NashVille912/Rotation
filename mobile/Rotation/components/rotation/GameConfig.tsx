@@ -88,6 +88,22 @@ export const GameConfig: React.FC<GameConfigProps> = ({
             onChangeText={onHomeTeamChange}
             maxLength={20}
           />
+          {/* Home color */}
+          <View style={styles.colorRowInline}>
+            <View style={styles.colorHeader}>
+              <View style={[styles.colorDot, { backgroundColor: homeColor }]} />
+              <Text style={styles.colorLabel}>Color</Text>
+            </View>
+            <View style={styles.palette}>
+              {PRESET_COLORS.map((c) => (
+                <TouchableOpacity
+                  key={`home-${c}`}
+                  style={[styles.swatch, { backgroundColor: c }, homeColor === c && styles.swatchSelected]}
+                  onPress={() => onHomeColorChange(c)}
+                />
+              ))}
+            </View>
+          </View>
         </View>
 
         <View style={styles.inputGroup}>
@@ -101,66 +117,29 @@ export const GameConfig: React.FC<GameConfigProps> = ({
             maxLength={20}
           />
         </View>
+        {/* Away color */}
+          <View style={styles.colorRowInline}>
+            <View style={styles.colorHeader}>
+              <View style={[styles.colorDot, { backgroundColor: awayColor }]} />
+              <Text style={styles.colorLabel}>Color</Text>
+            </View>
+            <View style={styles.palette}>
+              {PRESET_COLORS.map((c) => (
+                <TouchableOpacity
+                  key={`away-${c}`}
+                  style={[styles.swatch, { backgroundColor: c }, awayColor === c && styles.swatchSelected]}
+                  onPress={() => onAwayColorChange(c)}
+                />
+              ))}
+            </View>
+          </View>
       </View>
 
-      {/* Colores de equipos */}
+      {/* Colores de equipos
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Colores de los Equipos</Text>
 
-        {/* Home color */}
-        <View style={styles.colorRow}>
-          <View style={styles.colorHeader}>
-            <View style={[styles.colorDot, { backgroundColor: homeColor }]} />
-            <Text style={styles.colorLabel}>Local</Text>
-          </View>
-          <View style={styles.palette}>
-            {PRESET_COLORS.map((c) => (
-              <TouchableOpacity
-                key={`home-${c}`}
-                style={[styles.swatch, { backgroundColor: c }, homeColor === c && styles.swatchSelected]}
-                onPress={() => onHomeColorChange(c)}
-              />
-            ))}
-          </View>
-          <TextInput
-            style={styles.hexInput}
-            placeholder="#10b981"
-            placeholderTextColor="#64748b"
-            value={homeColor}
-            onChangeText={(txt) => { if (isValidHex(txt)) onHomeColorChange(txt); }}
-            autoCapitalize="none"
-            autoCorrect={false}
-            maxLength={7}
-          />
-        </View>
-
-        {/* Away color */}
-        <View style={styles.colorRow}>
-          <View style={styles.colorHeader}>
-            <View style={[styles.colorDot, { backgroundColor: awayColor }]} />
-            <Text style={styles.colorLabel}>Visitante</Text>
-          </View>
-          <View style={styles.palette}>
-            {PRESET_COLORS.map((c) => (
-              <TouchableOpacity
-                key={`away-${c}`}
-                style={[styles.swatch, { backgroundColor: c }, awayColor === c && styles.swatchSelected]}
-                onPress={() => onAwayColorChange(c)}
-              />
-            ))}
-          </View>
-          <TextInput
-            style={styles.hexInput}
-            placeholder="#ef4444"
-            placeholderTextColor="#64748b"
-            value={awayColor}
-            onChangeText={(txt) => { if (isValidHex(txt)) onAwayColorChange(txt); }}
-            autoCapitalize="none"
-            autoCorrect={false}
-            maxLength={7}
-          />
-        </View>
-      </View>
+      </View> */}
 
       {/* Cantidad de sets */}
       <View style={styles.section}>
@@ -335,6 +314,11 @@ const styles = StyleSheet.create({
   palette: {
     flexDirection: 'row',
     flexWrap: 'wrap',
+    gap: 8,
+  },
+  colorRowInline: {
+    marginTop: 8,
+    paddingVertical: 6,
     gap: 8,
   },
   swatch: {

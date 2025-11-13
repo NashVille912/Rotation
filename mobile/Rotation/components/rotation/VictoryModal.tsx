@@ -12,6 +12,7 @@ interface VictoryModalProps {
   awayColor: string;
   onRestart: () => void;
   onNewMatch?: () => void;
+  totalTimeSeconds?: number;
 }
 
 export const VictoryModal: React.FC<VictoryModalProps> = ({
@@ -25,7 +26,18 @@ export const VictoryModal: React.FC<VictoryModalProps> = ({
   awayColor,
   onRestart,
   onNewMatch,
+  totalTimeSeconds,
 }) => {
+  const fmt = (s?: number) => {
+    if (!s && s !== 0) return null;
+    const sec = Math.max(0, Math.floor(s));
+    const hours = Math.floor(sec / 3600);
+    const mins = Math.floor((sec % 3600) / 60);
+    const secs = sec % 60;
+    if (hours > 0) return `${hours}h ${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`;
+    if (mins > 0) return `${mins}m ${String(secs).padStart(2, '0')}s`;
+    return `${secs}s`;
+  };
   return (
     <Modal
       visible={visible}
@@ -49,6 +61,9 @@ export const VictoryModal: React.FC<VictoryModalProps> = ({
               <Text style={styles.sets}>{homeSetsWon} sets</Text>
             </View>
           </View>
+          {typeof totalTimeSeconds !== 'undefined' && (
+            <Text style={[styles.subtitle, { marginTop: 8 }]}>Tiempo total: {fmt(totalTimeSeconds)}</Text>
+          )}
           <View style={styles.actionsRow}>
             <TouchableOpacity style={[styles.actionBtn, styles.secondaryBtn]} onPress={onRestart}>
               <Text style={styles.secondaryText}>Revancha</Text>
