@@ -38,6 +38,11 @@ export const Player: React.FC<PlayerProps> = ({
           style,
         ]}
       >
+        {isServer && (
+          <View style={styles.serverBadge}>
+            <Text style={styles.serverBadgeText}>🏐</Text>
+          </View>
+        )}
         <Text style={[styles.playerNumber, { fontSize: playerSize * 0.36 }]}>{number}</Text>
       </TouchableOpacity>
       <Text style={styles.positionLabel}>P{position}</Text>
@@ -54,6 +59,7 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     alignItems: 'center',
     justifyContent: 'center',
+    position: 'relative',
   },
   homePlayer: {
     borderColor: '#0ea5e9',
@@ -74,6 +80,22 @@ const styles = StyleSheet.create({
   playerNumber: {
     color: '#fff',
     fontWeight: '700' as TextStyle['fontWeight'],
+  },
+  serverBadge: {
+    position: 'absolute',
+    top: -8,
+    right: -8,
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    backgroundColor: '#fbbe248e',
+    alignItems: 'center',
+    justifyContent: 'center',
+    elevation: 6,
+  },
+  serverBadgeText: {
+    fontSize: 12,
+    lineHeight: 12,
   },
   positionLabel: {
     fontSize: 9,
